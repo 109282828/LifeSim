@@ -1,5 +1,6 @@
 let state = JSON.parse(localStorage.getItem('lifeSim')) || {
-    balance: 100000, casinoBalance: 0, creditDebt: 0, creditInterest: 0,
+    balance: 15000, // Стартовый баланс 15к
+    casinoBalance: 0, creditDebt: 0, creditInterest: 0,
     daysNoPay: 0, trust: 83, jobStatus: "Выходной",
     spinsUsed: 0, crashUsed: 0, rouletteUsed: 0,
     wifeNudes: 0, extorted: false, hasHouse: false, hasCar: false,
@@ -24,7 +25,8 @@ function updateUI() {
     
     if(state.messages.length > 0) {
         let last = state.messages[state.messages.length-1];
-        document.getElementById('last-msg').innerText = last.image ? '[Фото]' : (last.text || '...');
+        let lastEl = document.getElementById('last-msg');
+        if(lastEl) lastEl.innerText = last.image ? '[Фото]' : (last.text || '...');
     }
 }
 
@@ -64,7 +66,7 @@ function renderMessages() {
         }
         container.appendChild(div);
     });
-    container.scrollTop = container.scrollHeight;
+    setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
 }
 
 function handleEnter(e) {
