@@ -19,7 +19,7 @@
     <div id="home-screen" class="screen active">
         <div class="bank-card" onclick="openApp('bank')">
             <div class="bank-name">НОРДБАНК</div>
-            <div class="bank-balance" id="main-balance">0 ₽</div>
+            <div class="bank-balance" id="main-balance">15 000 ₽</div>
             <div class="bank-debt" id="bank-debt">Долгов нет</div>
         </div>
 
@@ -42,7 +42,7 @@
 
     <!-- РАБОТА -->
     <div id="job-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>Завод «Металлист»</h2>
         <div class="card">
             <p>Статус: <span id="job-status">Выходной</span></p>
@@ -53,26 +53,23 @@
 
     <!-- КАЗИНО -->
     <div id="casino-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>DROPZILLA</h2>
         <div class="casino-balance">Баланс: <span id="casino-balance">0 ₽</span></div>
         <button class="action-btn" onclick="depositCasino()" style="background:linear-gradient(135deg, #0a84ff, #0066cc);">💳 Пополнить кассу</button>
         
         <div class="slots"><div id="slot1">🎰</div><div id="slot2">🎰</div><div id="slot3">🎰</div></div>
-        <div class="thoughts" id="thoughts-box">...</div>
         
-        <div class="casino-games">
-            <button class="action-btn" onclick="spinSlots()">🎰 Слоты</button>
-            <button class="action-btn" onclick="playCrash()">📈 Краш</button>
-            <button class="action-btn" onclick="playRoulette('red')">🔴 Красное</button>
-            <button class="action-btn" onclick="playRoulette('black')">⚫ Черное</button>
-            <button class="action-btn" onclick="playRoulette('green')">🟢 Зеро</button>
-        </div>
+        <button class="action-btn" onclick="spinSlots()">🎰 Слоты</button>
+        <button class="action-btn" onclick="playCrash()">📈 Краш</button>
+        <button class="action-btn" onclick="playRoulette('red')">🔴 Красное</button>
+        <button class="action-btn" onclick="playRoulette('black')">⚫ Черное</button>
+        <button class="action-btn" onclick="playRoulette('green')">🟢 Зеро</button>
     </div>
 
     <!-- ЧАТЫ -->
     <div id="chats-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>Чаты</h2>
         <div class="chat-list">
             <div class="chat-item" onclick="openChat('wife')">
@@ -83,10 +80,10 @@
     </div>
 
     <!-- ОКНО ПЕРЕПИСКИ -->
-    <div id="chat-window" class="screen">
-        <div class="chat-header">
+    <div id="chat-window" class="screen chat-screen">
+        <div class="header">
             <button class="back-btn" onclick="openApp('chats')">‹ Назад</button>
-            <h2 id="chat-title">Лена</h2>
+            <h2>Лена</h2>
         </div>
         <div class="messages" id="messages-container"></div>
         
@@ -102,7 +99,7 @@
 
     <!-- МАГАЗИН -->
     <div id="store-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>Магазин</h2>
         <button class="action-btn" onclick="buyHouse()">🏠 Дом (2.000.000 ₽)</button>
         <button class="action-btn" onclick="buyCar()">🚗 Машина (1.500.000 ₽)</button>
@@ -110,7 +107,7 @@
 
     <!-- БИЗНЕС -->
     <div id="business-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>Бизнес</h2>
         <p style="color:#888; margin-bottom:20px;">Пассивный доход +5000 ₽/мин</p>
         <button class="action-btn" onclick="buyBusiness()">💼 Купить бизнес (500.000 ₽)</button>
@@ -118,7 +115,7 @@
 
     <!-- КРИПТА -->
     <div id="crypto-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>Крипта</h2>
         <p id="crypto-balance" style="font-size:18px; font-weight:600; margin-bottom:20px;">У тебя: 0 BTC</p>
         <button class="action-btn" onclick="buyCrypto()">Купить BTC на 10.000 ₽</button>
@@ -127,7 +124,7 @@
 
     <!-- БАНК -->
     <div id="bank-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>НордБанк</h2>
         <div class="card">
             <p>Лимит: 150 000 ₽</p>
@@ -139,7 +136,7 @@
 
     <!-- НАСТРОЙКИ -->
     <div id="settings-screen" class="screen">
-        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <div class="header"><button class="back-btn" onclick="goHome()">‹ Назад</button></div>
         <h2>Настройки</h2>
         <button class="action-btn" onclick="resetGame()" style="background:#ff3b30;">Сбросить игру</button>
     </div>
