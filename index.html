@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Симулятор Жизни</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="notification-container"></div>
+
+    <div class="status-bar">
+        <div class="time" id="clock">14:23</div>
+        <div class="icons"><span>📶</span> <span>🔋</span></div>
+    </div>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div id="home-screen" class="screen active">
+        <div class="bank-card" onclick="openApp('bank')">
+            <div class="bank-name">НОРДБАНК</div>
+            <div class="bank-balance" id="main-balance">0 ₽</div>
+            <div class="bank-debt" id="bank-debt">Долгов нет</div>
+        </div>
+
+        <div class="family-widget" onclick="openApp('chats')">
+            <div class="trust-circle" id="family-trust">83%</div>
+            <div class="trust-text">Доверие Лены</div>
+        </div>
+
+        <div class="app-grid">
+            <div class="app-icon" onclick="openApp('job')"><span>🏭</span>Работа</div>
+            <div class="app-icon" onclick="openApp('casino')"><span>🎰</span>Казино</div>
+            <div class="app-icon" onclick="openApp('chats')"><span>💬</span>Чаты</div>
+            <div class="app-icon" onclick="openApp('bank')"><span>🏦</span>Банк</div>
+            <div class="app-icon" onclick="openApp('store')"><span>🛒</span>Магазин</div>
+            <div class="app-icon" onclick="openApp('business')"><span>💼</span>Бизнес</div>
+            <div class="app-icon" onclick="openApp('crypto')"><span>📈</span>Крипта</div>
+            <div class="app-icon" onclick="openApp('settings')"><span>⚙️</span>Настройки</div>
+        </div>
+    </div>
+
+    <!-- РАБОТА -->
+    <div id="job-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>Завод «Металлист»</h2>
+        <div class="card">
+            <p>Статус: <span id="job-status">Выходной</span></p>
+            <p>Зарплата: 2500 ₽/смена</p>
+        </div>
+        <button class="action-btn" onclick="workShift()">Выйти в смену</button>
+    </div>
+
+    <!-- КАЗИНО -->
+    <div id="casino-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>DROPZILLA</h2>
+        <div class="casino-balance">Баланс: <span id="casino-balance">0 ₽</span></div>
+        <button class="action-btn" onclick="depositCasino()" style="background:linear-gradient(135deg, #0a84ff, #0066cc);">💳 Пополнить кассу</button>
+        
+        <div class="slots"><div id="slot1">🎰</div><div id="slot2">🎰</div><div id="slot3">🎰</div></div>
+        <div class="thoughts" id="thoughts-box">...</div>
+        
+        <div class="casino-games">
+            <button class="action-btn" onclick="spinSlots()">🎰 Слоты</button>
+            <button class="action-btn" onclick="playCrash()">📈 Краш</button>
+            <button class="action-btn" onclick="playRoulette('red')">🔴 Красное</button>
+            <button class="action-btn" onclick="playRoulette('black')">⚫ Черное</button>
+            <button class="action-btn" onclick="playRoulette('green')">🟢 Зеро</button>
+        </div>
+    </div>
+
+    <!-- ЧАТЫ -->
+    <div id="chats-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>Чаты</h2>
+        <div class="chat-list">
+            <div class="chat-item" onclick="openChat('wife')">
+                <div class="avatar" style="background:linear-gradient(135deg, #ff9a9e, #fecfef);">👩</div>
+                <div class="chat-info"><div class="chat-name">Лена (Жена)</div><div class="chat-last" id="last-msg">Нажми, чтобы открыть</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОКНО ПЕРЕПИСКИ -->
+    <div id="chat-window" class="screen">
+        <div class="chat-header">
+            <button class="back-btn" onclick="openApp('chats')">‹ Назад</button>
+            <h2 id="chat-title">Лена</h2>
+        </div>
+        <div class="messages" id="messages-container"></div>
+        
+        <div class="chat-actions">
+            <button class="mini-btn" onclick="triggerExtort()" style="background:#ff3b30;">💀 Шантаж (100к)</button>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="chat-input" placeholder="iMessage..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()">⬆️</button>
+        </div>
+    </div>
+
+    <!-- МАГАЗИН -->
+    <div id="store-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>Магазин</h2>
+        <button class="action-btn" onclick="buyHouse()">🏠 Дом (2.000.000 ₽)</button>
+        <button class="action-btn" onclick="buyCar()">🚗 Машина (1.500.000 ₽)</button>
+    </div>
+
+    <!-- БИЗНЕС -->
+    <div id="business-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>Бизнес</h2>
+        <p style="color:#888; margin-bottom:20px;">Пассивный доход +5000 ₽/мин</p>
+        <button class="action-btn" onclick="buyBusiness()">💼 Купить бизнес (500.000 ₽)</button>
+    </div>
+
+    <!-- КРИПТА -->
+    <div id="crypto-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>Крипта</h2>
+        <p id="crypto-balance" style="font-size:18px; font-weight:600; margin-bottom:20px;">У тебя: 0 BTC</p>
+        <button class="action-btn" onclick="buyCrypto()">Купить BTC на 10.000 ₽</button>
+        <button class="action-btn" onclick="sellCrypto()">Продать всё</button>
+    </div>
+
+    <!-- БАНК -->
+    <div id="bank-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>НордБанк</h2>
+        <div class="card">
+            <p>Лимит: 150 000 ₽</p>
+            <p style="color:#ff453a;">Ставка: 500% годовых</p>
+        </div>
+        <button class="action-btn" onclick="takeCredit()">Взять кредит</button>
+        <button class="action-btn" onclick="payCredit()">Оплатить кредит</button>
+    </div>
+
+    <!-- НАСТРОЙКИ -->
+    <div id="settings-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">← Назад</button>
+        <h2>Настройки</h2>
+        <button class="action-btn" onclick="resetGame()" style="background:#ff3b30;">Сбросить игру</button>
+    </div>
+
+    <script src="tg.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
